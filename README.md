@@ -152,7 +152,10 @@ install-omp.bat v18.8.9
 ```
 
 - Windows 10/11 또는 Server 2016 이상, x64/ARM64, OS 기본 Windows PowerShell 5.1이 필요합니다. 별도 PowerShell 파일은 필요 없습니다.
-- Windows 기본 HTTPS 다운로드와 SHA-256 기능을 사용합니다. Bun, Node.js, Git, winget, WSL, 관리자 권한이 필요하지 않습니다.
+- Windows 기본 curl.exe로 OMP 실행 파일을 받으며 진행률을 표시합니다. curl.exe가 없으면 PowerShell로 다운로드합니다.
+- curl 전송 속도가 45초 동안 32 KiB/s 미만이거나 일시적인 연결 오류가 발생하면 3초 후 처음부터 다시 받습니다. 첫 시도 포함 최대 3회이며 각 시도에 900초 제한을 적용합니다.
+- 설치 단계와 오류는 기본적으로 `%TEMP%\omp-install-날짜-시간-PID.log`에 기록합니다. 로그 경로는 시작할 때 표시합니다.
+- 공식 설치기가 서명과 SHA-256을 검증합니다. Bun, Node.js, Git, winget, WSL, 관리자 권한이 필요하지 않습니다.
 - 기본 위치는 `%LOCALAPPDATA%\omp\omp.exe`이며, 공식 설치기가 사용자 PATH에 추가합니다. 설치 후 새 터미널을 여세요. `PI_INSTALL_DIR`로 위치를 변경할 수 있습니다.
 - 실행 정책 우회는 해당 PowerShell 프로세스에만 적용합니다. 조직의 실행 제한 정책은 별도 적용될 수 있습니다.
 
